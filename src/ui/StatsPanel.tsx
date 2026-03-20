@@ -17,7 +17,7 @@ export function StatsPanel() {
 
   return (
     <div style={panelStyle}>
-      <div style={titleStyle}>✈ Live Flight Tracker</div>
+      <div style={titleStyle}>Live Flight Scanner</div>
       {hasData ? (
         <div style={statsGrid}>
           <StatItem label="Aircraft" value={stats.total.toLocaleString()} />
@@ -35,6 +35,18 @@ export function StatsPanel() {
       <div style={sourceStyle}>
         Data: OpenSky Network
       </div>
+      <a
+        href="https://github.com/jdbuild/learn-vite-react-threejs"
+        target="_blank"
+        rel="noreferrer"
+        style={githubLinkStyle}
+        aria-label="Open GitHub repository"
+      >
+        <svg style={githubIconStyle} aria-hidden="true">
+          <use href="/icons.svg#github-icon" />
+        </svg>
+        <span>GitHub</span>
+      </a>
     </div>
   )
 }
@@ -120,4 +132,20 @@ const sourceStyle: React.CSSProperties = {
   marginTop: 10,
   textTransform: 'uppercase',
   letterSpacing: '0.06em',
+}
+
+const githubLinkStyle: React.CSSProperties = {
+  display: 'inline-flex',
+  alignItems: 'center',
+  gap: 6,
+  marginTop: 8,
+  color: '#6ba3c0',
+  fontSize: 11,
+  textDecoration: 'none',
+}
+
+const githubIconStyle: React.CSSProperties = {
+  width: 14,
+  height: 14,
+  display: 'block',
 }
