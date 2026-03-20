@@ -6,6 +6,8 @@ import * as THREE from 'three'
 const R = 1.0
 const ALT_SCALE = 5
 const KM_PER_UNIT = 6371
+const AIRBORNE_BASE_OFFSET = 0.05
+const GROUND_BASE_OFFSET = 0.018
 
 /**
  * Convert geographic coordinates to a Three.js Vector3 on the globe surface.
@@ -17,7 +19,10 @@ export function latLonAltToVec3(
   lon: number,
   altMeters: number
 ): THREE.Vector3 {
-  const r = R + (Math.max(0, altMeters) / 1000 / KM_PER_UNIT) * ALT_SCALE
+  const visualAltitude =
+    (Math.max(0, altMeters) / 1000 / KM_PER_UNIT) * ALT_SCALE
+  const baseOffset = altMeters > 0 ? AIRBORNE_BASE_OFFSET : GROUND_BASE_OFFSET
+  const r = R + baseOffset + visualAltitude
   const phi = (90 - lat) * (Math.PI / 180)   // polar angle from +Y
   const theta = (lon + 180) * (Math.PI / 180) // azimuthal angle
 

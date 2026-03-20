@@ -44,8 +44,8 @@ export function AircraftLayer() {
     for (let i = 0; i < count; i++) {
       const ac = aircraftList[i]
 
-      latLonAltToVec3(ac.prevLat, ac.prevLon, ac.prevAltMeters).copy(prevVec)
-      latLonAltToVec3(ac.lat, ac.lon, ac.altMeters).copy(currVec)
+      prevVec.copy(latLonAltToVec3(ac.prevLat, ac.prevLon, ac.prevAltMeters))
+      currVec.copy(latLonAltToVec3(ac.lat, ac.lon, ac.altMeters))
       lerpVector3(prevVec, currVec, t, interpVec)
 
       positions[i * 3]     = interpVec.x
@@ -100,6 +100,7 @@ export function AircraftLayer() {
     <points
       geometry={geometry}
       frustumCulled={false}
+      renderOrder={10}
       onClick={handleClick}
       onPointerOver={handlePointerOver}
       onPointerOut={handlePointerOut}
@@ -109,6 +110,7 @@ export function AircraftLayer() {
         size={4}
         sizeAttenuation={false}
         toneMapped={false}
+        depthTest={false}
         depthWrite={false}
       />
     </points>
